@@ -9,6 +9,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet" />
+    <script src="/static/js/daily-reports-module.js"></script>
     <style>
         * {
             margin: 0;
@@ -242,13 +243,7 @@
             align-items: center;
             gap: 15px;
             flex: 1;
-        }
 
-        .company-logo {
-            height: 50px;
-            width: auto;
-            max-width: 150px;
-            object-fit: contain;
         }
 
         .search-container {
@@ -791,7 +786,7 @@
         }
 
         /* ENHANCED CROPPER MODAL STYLES */
-      
+
         .cropper-modal-content {
             max-width: 500px;
             width: 50%;
@@ -1516,82 +1511,552 @@
         body.dark-mode .item-card,
         body.dark-mode .tab-content,
         body.dark-mode .modal-content,
-        body.dark-mode .permission-module,
-        body.dark-mode .team-member-list,
-        body.dark-mode .team-member-checkbox,
-        body.dark-mode .stat-card {
-            background: var(--bg-secondary) !important;
-            border: 1px solid var(--border) !important;
-            color: var(--text) !important;
-            box-shadow: none !important;
-        }
-
-        body.dark-mode .tabs-nav {
-            background: var(--bg-secondary) !important;
-            border-bottom: 2px solid var(--border) !important;
+        body.dark-mode .search-results {
+            background: var(--bg-secondary);
         }
 
         body.dark-mode .tab-button {
-            color: var(--text-secondary) !important;
+            color: var(--text-secondary);
         }
 
         body.dark-mode .tab-button:hover,
         body.dark-mode .tab-button.active {
-            color: var(--primary) !important;
+            color: var(--primary);
         }
 
-        body.dark-mode .team-members-section,
-        body.dark-mode .real-time-stat,
-        body.dark-mode .cropper-container-wrapper {
-            background: var(--bg) !important;
-            border: 1px solid var(--border);
+        /* ===== PRODUCTION-READY ENHANCEMENTS ===== */
+
+        /* Performance Metrics Section */
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
         }
 
-        body.dark-mode .search-container input,
-        body.dark-mode .form-group input,
-        body.dark-mode .form-group textarea,
-        body.dark-mode .form-group select {
-            background: var(--bg) !important;
-            color: var(--text) !important;
-            border-color: var(--border) !important;
+        .metric-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px var(--shadow);
+            border-top: 4px solid var(--primary);
+            transition: all 0.3s ease;
         }
 
-        body.dark-mode .search-results {
-            background: var(--bg-secondary) !important;
-            border-color: var(--border) !important;
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px var(--shadow);
         }
 
-        body.dark-mode .search-result-item {
+        .metric-card.completed {
+            border-top-color: var(--success);
+        }
+
+        .metric-card.pending {
+            border-top-color: var(--warning);
+        }
+
+        .metric-card.in-progress {
+            border-top-color: var(--info);
+        }
+
+        .metric-card.overdue {
+            border-top-color: var(--danger);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
             color: var(--text);
-            border-bottom-color: var(--border);
+            margin: 10px 0;
         }
 
-        body.dark-mode .search-result-item:hover {
-            background: var(--hover) !important;
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        body.dark-mode p,
-        body.dark-mode .user-details p,
-        body.dark-mode .item-content p,
-        body.dark-mode .item-meta,
-        body.dark-mode .team-member-email,
-        body.dark-mode .empty-state,
-        body.dark-mode .fa-search {
-            color: var(--text-secondary) !important;
+        /* Priority-Based Task Cards */
+        .task-priority-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
         }
 
-        body.dark-mode .theme-toggle {
+        .priority-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 2px solid transparent;
             background: var(--bg-secondary);
-            border-color: var(--border);
             color: var(--text);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
         }
 
-        body.dark-mode .logout-btn {
-            color: white !important;
-            /* keep logout button visible */
+        .priority-badge.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .priority-badge.high {
+            background: rgba(245, 101, 101, 0.1);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .priority-badge.medium {
+            background: rgba(237, 137, 54, 0.1);
+            color: var(--warning);
+            border-color: var(--warning);
+        }
+
+        .priority-badge.low {
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success);
+            border-color: var(--success);
+        }
+
+        /* Enhanced Task Cards */
+        .task-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 18px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 2px 8px var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+
+        .task-card.priority-high {
+            border-left-color: var(--danger);
+        }
+
+        .task-card.priority-medium {
+            border-left-color: var(--warning);
+        }
+
+        .task-card.priority-low {
+            border-left-color: var(--success);
+        }
+
+        .task-card:hover {
+            box-shadow: 0 4px 16px var(--shadow);
+            transform: translateX(4px);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 12px;
+        }
+
+        .task-title {
+            font-weight: 600;
+            color: var(--text);
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .task-deadline-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .deadline-countdown {
+            background: rgba(245, 101, 101, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .deadline-soon {
+            background: rgba(237, 137, 54, 0.1);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .deadline-safe {
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            flex-wrap: wrap;
+        }
+
+        .task-progress-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .progress-bar-wrapper {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Profile Completion Indicator */
+        .profile-completion {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .profile-completion-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .completion-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .completion-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .completion-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Activity Feed Timeline */
+        .activity-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .activity-item:hover {
+            background: var(--hover);
+            transform: translateX(4px);
+        }
+
+        .activity-dot {
+            width: 10px;
+            height: 10px;
+            min-width: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-top: 6px;
+        }
+
+        .activity-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .activity-timestamp {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Empty States */
+        .empty-state-container {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 2px dashed var(--border);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            color: var(--border);
+            margin-bottom: 15px;
+        }
+
+        .empty-state-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .empty-state-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* Skeleton Loaders */
+        @keyframes skeleton-pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .skeleton {
+            animation: skeleton-pulse 2s ease-in-out infinite;
+            background: var(--border);
+            border-radius: 8px;
+        }
+
+        .skeleton-card {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 18px;
+            border-left: 5px solid var(--border);
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .skeleton-line {
+            height: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .skeleton-line.full {
+            width: 100%;
+        }
+
+        .skeleton-line.partial {
+            width: 70%;
+        }
+
+        .skeleton-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .performance-metrics {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+
+            .metric-card {
+                padding: 15px;
+            }
+
+            .metric-value {
+                font-size: 1.5rem;
+            }
+
+            .task-card {
+                padding: 15px;
+            }
+
+            .task-header {
+                flex-direction: column;
+            }
+
+            .task-meta {
+                font-size: 0.8rem;
+                gap: 10px;
+            }
+
+            .priority-badge {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .performance-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .metric-value {
+                font-size: 1.2rem;
+            }
+
+            .empty-state-container {
+                padding: 40px 15px;
+            }
+
+            .empty-state-icon {
+            font-size: 3rem;
+            }
+        }
+        
+        /* Hierarchy View Styles */
+        .employee-hierarchy-project {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .employee-hierarchy-project:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        .employee-hierarchy-project h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.1rem;
+        }
+        .employee-hierarchy-project .project-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        .employee-hierarchy-milestone {
+            background: var(--bg-secondary);
+            border-left: 4px solid #ed8936;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-left: 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .employee-hierarchy-milestone:hover {
+            background: var(--hover);
+            transform: translateX(3px);
+        }
+        .employee-hierarchy-milestone.expanded {
+            background: var(--bg);
+            border-left-width: 5px;
+        }
+        .employee-hierarchy-milestone h5 {
+            margin: 0 0 8px 0;
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .employee-hierarchy-milestone .milestone-info {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .employee-hierarchy-task {
+            background: var(--bg);
+            border-left: 3px solid var(--info);
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            margin-left: 40px;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+        }
+        .employee-hierarchy-task:hover {
+            background: var(--hover);
+            transform: translateX(3px);
+        }
+        .employee-hierarchy-task .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .employee-hierarchy-task .task-header h6 {
+            margin: 0;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        .employee-hierarchy-task .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .milestone-tasks-container {
+            display: none;
+            padding-top: 10px;
+        }
+        .milestone-tasks-container.expanded {
+            display: block;
+        }
+        .expand-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            transition: transform 0.2s ease;
+        }
+        .expand-indicator.expanded {
+            transform: rotate(90deg);
         }
     </style>
-</head>
+    </head>
 
 <body>
     <div class="dashboard-container">
@@ -1622,6 +2087,8 @@
                 <button class="logout-btn" onclick="logout()">
                     <i class="fas fa-sign-out-alt"></i> Logout
                 </button>
+                <button class="btn btn-sm btn-primary" style="margin-left:8px;" onclick="openDailyModal()">Submit Daily
+                    Report</button>
             </div>
         </div>
 
@@ -1652,9 +2119,53 @@
             <button class="tab-button" id="profileTabBtn" onclick="selectTab('profile-tab', event)">
                 <i class="fas fa-user"></i> Profile
             </button>
+            <button class="tab-button" id="dailyReportsTabBtn" onclick="selectTab('daily-reports-tab', event)">
+                <i class="fas fa-file-invoice"></i> Daily Reports
+            </button>
         </div>
 
         <div id="overview-tab" class="tab-content active">
+            <!-- My Performance Section -->
+            <div style="margin-bottom: 30px;">
+                <h2
+                    style="font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-chart-line"></i> My Performance
+                </h2>
+                <div class="performance-metrics">
+                    <div class="metric-card completed">
+                        <i class="fas fa-check-circle" style="font-size: 1.5rem; color: var(--success);"></i>
+                        <div class="metric-value" id="completedTasksMetric">0</div>
+                        <div class="metric-label">Tasks Completed</div>
+                    </div>
+                    <div class="metric-card pending">
+                        <i class="fas fa-tasks" style="font-size: 1.5rem; color: var(--warning);"></i>
+                        <div class="metric-value" id="pendingTasksMetric">0</div>
+                        <div class="metric-label">Pending Tasks</div>
+                    </div>
+                    <div class="metric-card in-progress">
+                        <i class="fas fa-spinner" style="font-size: 1.5rem; color: var(--info);"></i>
+                        <div class="metric-value" id="inProgressTasksMetric">0</div>
+                        <div class="metric-label">In Progress</div>
+                    </div>
+                    <div class="metric-card">
+                        <i class="fas fa-percentage" style="font-size: 1.5rem; color: var(--primary);"></i>
+                        <div class="metric-value" id="completionRateMetric">0%</div>
+                        <div class="metric-label">Completion Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Completion Section -->
+            <div class="profile-completion">
+                <div class="profile-completion-title">
+                    <i class="fas fa-user-circle"></i> Profile Completion
+                </div>
+                <div class="completion-bar">
+                    <div class="completion-fill" id="profileCompletionFill" style="width: 0%"></div>
+                </div>
+                <div class="completion-text" id="profileCompletionText">0% Complete</div>
+            </div>
+
             <div class="row" style="margin-bottom: 30px">
                 <div class="col-md-3 col-sm-6 mb-4">
                     <div class="stat-card">
@@ -1733,254 +2244,345 @@
         </div>
 
         <div id="projects-tab" class="tab-content">
-            <div style="margin-bottom: 20px">
-                <button class="btn btn-primary" id="createProjectBtn" onclick="openCreateProjectModal()"
-                    style="display: none">
-                    <i class="fas fa-plus"></i> Create Project
-                </button>
+            <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <button class="btn btn-primary" id="createProjectBtn" onclick="openCreateProjectModal()"
+                        style="display: none">
+                        <i class="fas fa-plus"></i> Create Project
+                    </button>
+                    <button class="btn btn-secondary btn-sm" id="toggleHierarchyViewBtn" onclick="toggleHierarchyView()">
+                        <i class="fas fa-sitemap"></i> Hierarchy View
+                    </button>
+                </div>
             </div>
-            <div id="projectsList" class="items-list"></div>
-            <div id="noProjects" class="empty-state" style="display: none">
-                <i class="fas fa-folder-open"></i>
-                <h4>No projects assigned</h4>
-                <p>You don't have any projects assigned yet.</p>
+            
+            <!-- Standard Project List View -->
+            <div id="projectsListView">
+                <div id="projectsList" class="items-list"></div>
+                <div id="noProjects" class="empty-state" style="display: none">
+                    <i class="fas fa-folder-open"></i>
+                    <h4>No projects assigned</h4>
+                    <p>You don't have any projects assigned yet.</p>
+                </div>
+            </div>
+            
+            <!-- Hierarchical View: Project -> Milestone -> Task -->
+            <div id="projectsHierarchyView" style="display: none;">
+                <div id="projectsHierarchyContent">
+                    <div class="activity-loading">
+                        <div class="loading-spinner"></div>
+                        <p>Loading your project hierarchy...</p>
+                    </div>
+                </div>
+                <div id="noProjectsHierarchy" class="empty-state" style="display: none;">
+                    <i class="fas fa-sitemap"></i>
+                    <h4>No projects to display</h4>
+                    <p>You don't have any projects assigned yet.</p>
+                </div>
             </div>
         </div>
 
         <div id="tasks-tab" class="tab-content">
-            <div style="margin-bottom: 20px">
+            <div
+                style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
                 <button class="btn btn-primary" id="createTaskBtn" onclick="openCreateTaskModal()"
                     style="display: none">
                     <i class="fas fa-plus"></i> Create Task
                 </button>
+                <div class="task-priority-filter">
+                    <span
+                        style="align-self: center; color: var(--text-secondary); font-weight: 600; font-size: 0.9rem;">Filter
+                        by Priority:</span>
+                    <button class="priority-badge active" data-priority="all"
+                        onclick="filterTasksByPriority('all', this)">All</button>
+                    <button class="priority-badge high" data-priority="high"
+                        onclick="filterTasksByPriority('high', this)"><i class="fas fa-circle"
+                            style="font-size: 0.6rem;"></i> High</button>
+                    <button class="priority-badge medium" data-priority="medium"
+                        onclick="filterTasksByPriority('medium', this)"><i class="fas fa-circle"
+                            style="font-size: 0.6rem;"></i> Medium</button>
+                    <button class="priority-badge low" data-priority="low"
+                        onclick="filterTasksByPriority('low', this)"><i class="fas fa-circle"
+                            style="font-size: 0.6rem;"></i> Low</button>
+                </div>
             </div>
             <div id="tasksList" class="items-list"></div>
-            <div id="noTasks" class="empty-state" style="display: none">
-                <i class="fas fa-tasks"></i>
-                <h4>No tasks assigned</h4>
-                <p>You don't have any tasks assigned yet.</p>
+            <div id="noTasks" class="empty-state-container" style="display: none">
+                <div class="empty-state-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="empty-state-title">All caught up!</div>
+                <div class="empty-state-description">Great job! You don't have any pending tasks.</div>
             </div>
         </div>
+        <div id="tasksList" class="items-list"></div>
+        <div id="noTasks" class="empty-state" style="display: none">
+            <i class="fas fa-tasks"></i>
+            <h4>No tasks assigned</h4>
+            <p>You don't have any tasks assigned yet.</p>
+        </div>
+    </div>
 
-        <div id="milestones-tab" class="tab-content">
-            <div style="margin-bottom: 20px">
-                <button class="btn btn-primary" id="createMilestoneBtn" onclick="openCreateMilestoneModal()"
-                    style="display: none">
-                    <i class="fas fa-plus"></i> Create Milestone
-                </button>
-            </div>
-            <div id="milestonesList" class="items-list"></div>
-            <div id="noMilestones" class="empty-state" style="display: none">
-                <i class="fas fa-flag"></i>
-                <h4>No milestones</h4>
-                <p>No milestones have been created yet.</p>
-            </div>
+    <div id="daily-reports-tab" class="tab-content">
+        <div
+            style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <h4 style="color: #2d3748; margin: 0;"><i class="fas fa-file-invoice"></i> Daily Reports</h4>
+            <button class="btn btn-primary" onclick="openCreateDailyReportModal()">
+                <i class="fas fa-plus"></i> New Report
+            </button>
         </div>
 
-        <div id="documents-tab" class="tab-content">
-            <div style="margin-bottom: 20px">
-                <button class="btn btn-primary" id="uploadDocumentBtn" onclick="openUploadDocumentModal()"
-                    style="display: none">
-                    <i class="fas fa-upload"></i> Upload Document
-                </button>
-            </div>
-            <div id="documentsList" class="items-list"></div>
-            <div id="noDocuments" class="empty-state" style="display: none">
-                <i class="fas fa-file-alt"></i>
-                <h4>No documents</h4>
-                <p>No documents have been uploaded yet.</p>
-            </div>
-        </div>
-
-        <div id="activities-tab" class="tab-content">
-            <h4 style="color: #2d3748; margin-bottom: 20px">
-                <i class="fas fa-history"></i> Recent Activities
-            </h4>
-            <div id="activitiesList" class="items-list"></div>
-            <div id="noActivities" class="empty-state" style="display: none">
-                <i class="fas fa-history"></i>
-                <h4>No recent activities</h4>
-                <p>Your recent activities will appear here.</p>
-            </div>
-        </div>
-
-        <div id="permissions-tab" class="tab-content">
-            <h4 style="color: #2d3748; margin-bottom: 20px">
-                <i class="fas fa-shield-alt"></i> Your Module Permissions
-            </h4>
-            <div id="permissionsGrid" class="permissions-grid"></div>
-            <div id="noPermissions" class="empty-state" style="display: none">
-                <i class="fas fa-lock"></i>
-                <h4>No permissions assigned</h4>
-                <p>Contact your administrator to get permissions.</p>
-            </div>
-        </div>
-
-        <div id="settings-tab" class="tab-content">
-            <div class="row">
-                <div class="col-md-8">
-                    <div class="content-card" style="margin-bottom: 20px">
-                        <h4 style="color: #667eea; margin-bottom: 10px">
-                            <i class="fas fa-cog"></i> General Settings
-                        </h4>
-                        <p style="color: #718096; margin-bottom: 0">
-                            Manage system settings and configurations
-                        </p>
+        <div class="content-card">
+            <div style="margin-bottom: 20px; padding: 15px; background: var(--bg-secondary); border-radius: 8px;">
+                <form id="dailyReportsFilterForm" onsubmit="loadDailyReports(event)"
+                    style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.8rem; margin-bottom: 4px;">From</label>
+                        <input type="date" id="reportFilterDateFrom" style="padding: 8px;">
                     </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.8rem; margin-bottom: 4px;">To</label>
+                        <input type="date" id="reportFilterDateTo" style="padding: 8px;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="font-size: 0.8rem; margin-bottom: 4px;">Status</label>
+                        <select id="reportFilterStatus" style="padding: 8px;">
+                            <option value="">All Statuses</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Blocked">Blocked</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm" style="height: 38px;">Filter</button>
+                </form>
+            </div>
 
-                    <div class="content-card" style="
+            <div id="dailyReportsList" class="items-list"></div>
+            <div id="noDailyReports" class="empty-state" style="display: none">
+                <i class="fas fa-file-invoice"></i>
+                <h4>No reports found</h4>
+                <p>Submit your first daily report to track your progress.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="milestones-tab" class="tab-content">
+        <div style="margin-bottom: 20px">
+            <button class="btn btn-primary" id="createMilestoneBtn" onclick="openCreateMilestoneModal()"
+                style="display: none">
+                <i class="fas fa-plus"></i> Create Milestone
+            </button>
+        </div>
+        <div id="milestonesList" class="items-list"></div>
+        <div id="noMilestones" class="empty-state" style="display: none">
+            <i class="fas fa-flag"></i>
+            <h4>No milestones</h4>
+            <p>No milestones have been created yet.</p>
+        </div>
+    </div>
+
+    <div id="documents-tab" class="tab-content">
+        <div style="margin-bottom: 20px">
+            <button class="btn btn-primary" id="uploadDocumentBtn" onclick="openUploadDocumentModal()"
+                style="display: none">
+                <i class="fas fa-upload"></i> Upload Document
+            </button>
+        </div>
+        <div id="documentsList" class="items-list"></div>
+        <div id="noDocuments" class="empty-state" style="display: none">
+            <i class="fas fa-file-alt"></i>
+            <h4>No documents</h4>
+            <p>No documents have been uploaded yet.</p>
+        </div>
+    </div>
+
+    <div id="activities-tab" class="tab-content">
+        <h4 style="color: #2d3748; margin-bottom: 20px">
+            <i class="fas fa-history"></i> Recent Activities
+        </h4>
+        <div id="activitiesList" class="items-list"></div>
+        <div id="noActivities" class="empty-state" style="display: none">
+            <i class="fas fa-history"></i>
+            <h4>No recent activities</h4>
+            <p>Your recent activities will appear here.</p>
+        </div>
+    </div>
+
+    <div id="permissions-tab" class="tab-content">
+        <h4 style="color: #2d3748; margin-bottom: 20px">
+            <i class="fas fa-shield-alt"></i> Your Module Permissions
+        </h4>
+        <div id="permissionsGrid" class="permissions-grid"></div>
+        <div id="noPermissions" class="empty-state" style="display: none">
+            <i class="fas fa-lock"></i>
+            <h4>No permissions assigned</h4>
+            <p>Contact your administrator to get permissions.</p>
+        </div>
+    </div>
+
+    <div id="settings-tab" class="tab-content">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="content-card" style="margin-bottom: 20px">
+                    <h4 style="color: #667eea; margin-bottom: 10px">
+                        <i class="fas fa-cog"></i> General Settings
+                    </h4>
+                    <p style="color: #718096; margin-bottom: 0">
+                        Manage system settings and configurations
+                    </p>
+                </div>
+
+                <div class="content-card" style="
                                 margin-bottom: 20px;
                                 border-left-color: #ffc107;
                             ">
-                        <div style="
+                    <div style="
                                     display: flex;
                                     justify-content: space-between;
                                     align-items: center;
                                     flex-wrap: wrap;
                                     gap: 15px;
                                 ">
-                            <div>
-                                <h4 style="
+                        <div>
+                            <h4 style="
                                             color: #ffc107;
                                             margin-bottom: 5px;
                                         ">
-                                    <i class="fas fa-star"></i> Your Skills
-                                </h4>
-                                <p style="color: #718096; margin-bottom: 0">
-                                    Manage your professional skills for
-                                    better task matching
-                                </p>
-                            </div>
-                            <button class="btn btn-primary" onclick="openManageSkillsModal()">
-                                <i class="fas fa-plus"></i> Manage Skills
-                            </button>
+                                <i class="fas fa-star"></i> Your Skills
+                            </h4>
+                            <p style="color: #718096; margin-bottom: 0">
+                                Manage your professional skills for
+                                better task matching
+                            </p>
                         </div>
-                    </div>
-
-                    <div class="content-card" style="border-left-color: #9c27b0">
-                        <h4 style="color: #9c27b0; margin-bottom: 10px">
-                            <i class="fas fa-shield-alt"></i> Your
-                            Permissions
-                        </h4>
-                        <p style="color: #718096; margin-bottom: 15px">
-                            View your assigned module permissions
-                        </p>
-                        <button class="btn" onclick="selectTab('permissions-tab', event)"
-                            style="background: #9c27b0; color: white">
-                            <i class="fas fa-eye"></i> View Permissions
+                        <button class="btn btn-primary" onclick="openManageSkillsModal()">
+                            <i class="fas fa-plus"></i> Manage Skills
                         </button>
                     </div>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="content-card" style="border-left-color: #17a2b8">
-                        <h4 style="color: #17a2b8; margin-bottom: 15px">
-                            <i class="fas fa-users"></i> Current User Types
-                        </h4>
-                        <div id="userTypesDisplay">
-                            <div class="empty-state" style="padding: 20px">
-                                <i class="fas fa-users" style="font-size: 2rem; opacity: 0.5"></i>
-                                <p style="margin-top: 10px">
-                                    No custom user types created yet
-                                </p>
-                            </div>
+                <div class="content-card" style="border-left-color: #9c27b0">
+                    <h4 style="color: #9c27b0; margin-bottom: 10px">
+                        <i class="fas fa-shield-alt"></i> Your
+                        Permissions
+                    </h4>
+                    <p style="color: #718096; margin-bottom: 15px">
+                        View your assigned module permissions
+                    </p>
+                    <button class="btn" onclick="selectTab('permissions-tab', event)"
+                        style="background: #9c27b0; color: white">
+                        <i class="fas fa-eye"></i> View Permissions
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="content-card" style="border-left-color: #17a2b8">
+                    <h4 style="color: #17a2b8; margin-bottom: 15px">
+                        <i class="fas fa-users"></i> Current User Types
+                    </h4>
+                    <div id="userTypesDisplay">
+                        <div class="empty-state" style="padding: 20px">
+                            <i class="fas fa-users" style="font-size: 2rem; opacity: 0.5"></i>
+                            <p style="margin-top: 10px">
+                                No custom user types created yet
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
 
-        <div id="profile-tab" class="tab-content">
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="content-card" style="text-align: center; padding: 30px">
+    <div id="profile-tab" class="tab-content">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="content-card" style="text-align: center; padding: 30px">
 
-                        <div class="profile-picture-container" onclick="triggerAvatarInput()">
-                            <img id="profileAvatarImg" class="user-avatar"
-                                src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNTAiIGZpbGw9IiNlMmU4ZjAiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIxNSIgZmlsbD0iI2EwYWVjMCIvPgogIDxwYXRoIGQ9Ik0yMCA4NTAgTDIwIDY1IFE2NSA2NSAzNSA4NTAgTDM1IDY1IFE2NSA2NSA8NTAgT20wIDUwWiIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjwvc3ZnPg=="
-                                alt="Profile Picture" style="display: none;">
-                            <div class="user-avatar" id="profileAvatar" style="
+                    <div class="profile-picture-container" onclick="triggerAvatarInput()">
+                        <img id="profileAvatarImg" class="user-avatar"
+                            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNTAiIGZpbGw9IiNlMmU4ZjAiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIxNSIgZmlsbD0iI2EwYWVjMCIvPgogIDxwYXRoIGQ9Ik0yMCA4NTAgTDIwIDY1IFE2NSA2NSAzNSA4NTAgTDM1IDY1IFE2NSA2NSA8NTAgT20wIDUwWiIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjwvc3ZnPg=="
+                            alt="Profile Picture" style="display: none;">
+                        <div class="user-avatar" id="profileAvatar" style="
                             width: 100px;
                             height: 100px;
                             font-size: 2.5rem;
                             margin: 0 auto 10px;
                         "></div>
 
-                        </div>
-                        <input type="file" id="avatarInput" class="avatar-input" accept="image/*"
-                            onchange="handleAvatarSelect(event)">
+                    </div>
+                    <input type="file" id="avatarInput" class="avatar-input" accept="image/*"
+                        onchange="handleAvatarSelect(event)">
 
-                        <h3 id="profileName" style="color: #2d3748; margin-bottom: 5px">
-                            Loading...
-                        </h3>
-                        <p id="profileRole" style="
+                    <h3 id="profileName" style="color: #2d3748; margin-bottom: 5px">
+                        Loading...
+                    </h3>
+                    <p id="profileRole" style="
                         color: #667eea;
                         font-weight: 600;
                         margin-bottom: 10px;
                     ">
-                            Employee
-                        </p>
-                        <p id="profileEmail" style="color: #718096; font-size: 0.9rem">
-                            -
-                        </p>
-                        <p id="profileDepartment" style="
+                        Employee
+                    </p>
+                    <p id="profileEmail" style="color: #718096; font-size: 0.9rem">
+                        -
+                    </p>
+                    <p id="profileDepartment" style="
                         color: #718096;
                         font-size: 0.9rem;
                         margin-top: 5px;
                     ">
-                            -
-                        </p>
+                        -
+                    </p>
 
-                        <div style="margin-top: 15px;">
-                            <button class="btn btn-sm btn-danger" onclick="deleteProfilePicture()">
-                                <i class="fas fa-trash"></i> Remove Picture
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="content-card" style="margin-top: 20px">
-                        <h4 style="color: #2d3748; margin-bottom: 15px">
-                            <i class="fas fa-star" style="color: #ffc107"></i>
-                            Your Skills
-                        </h4>
-                        <div id="profileSkillsList" style="display: flex; flex-wrap: wrap; gap: 8px">
-                            <span style="color: #718096">No skills added yet</span>
-                        </div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn btn-sm btn-danger" onclick="deleteProfilePicture()">
+                            <i class="fas fa-trash"></i> Remove Picture
+                        </button>
                     </div>
                 </div>
-                <div class="col-md-8">
-                    <div class="content-card">
-                        <h4 style="color: #2d3748; margin-bottom: 20px">
-                            <i class="fas fa-edit"></i> Edit Profile
-                        </h4>
-                        <form id="profileForm" onsubmit="updateProfile(event)">
-                            <div class="form-group">
-                                <label>Phone Number</label>
-                                <input type="tel" id="profilePhone" placeholder="Enter phone number" />
-                            </div>
-                            <div class="form-group">
-                                <label>Department</label>
-                                <input type="text" id="profileDeptInput" placeholder="Enter department" />
-                            </div>
-                            <div class="form-group">
-                                <label>Bio</label>
-                                <textarea id="profileBio" placeholder="Tell us about yourself..." rows="4"></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-save"></i> Save Changes
-                            </button>
-                        </form>
-                    </div>
 
-                    <div class="content-card" style="margin-top: 20px">
-                        <h4 style="color: #2d3748; margin-bottom: 15px">
-                            <i class="fas fa-chart-bar"></i> Activity
-                            Statistics
-                        </h4>
-                        <div class="row">
-                            <div class="col-6 col-md-3 mb-3">
-                                <div style="
+                <div class="content-card" style="margin-top: 20px">
+                    <h4 style="color: #2d3748; margin-bottom: 15px">
+                        <i class="fas fa-star" style="color: #ffc107"></i>
+                        Your Skills
+                    </h4>
+                    <div id="profileSkillsList" style="display: flex; flex-wrap: wrap; gap: 8px">
+                        <span style="color: #718096">No skills added yet</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="content-card">
+                    <h4 style="color: #2d3748; margin-bottom: 20px">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </h4>
+                    <form id="profileForm" onsubmit="updateProfile(event)">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="profilePhone" placeholder="Enter phone number" />
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input type="text" id="profileDeptInput" placeholder="Enter department" />
+                        </div>
+                        <div class="form-group">
+                            <label>Bio</label>
+                            <textarea id="profileBio" placeholder="Tell us about yourself..." rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </form>
+                </div>
+
+                <div class="content-card" style="margin-top: 20px">
+                    <h4 style="color: #2d3748; margin-bottom: 15px">
+                        <i class="fas fa-chart-bar"></i> Activity
+                        Statistics
+                    </h4>
+                    <div class="row">
+                        <div class="col-6 col-md-3 mb-3">
+                            <div style="
                                             background: #1238a0;
                                             padding: 15px;
                                             border-radius: 10px;
@@ -1988,16 +2590,16 @@
                                             cursor: pointer;
                                             transition: all 0.3s ease;
                                         " onclick="showProjectsDetails()"
-                                    onmouseover="this.style.transform='scale(1.05)'"
-                                    onmouseout="this.style.transform='scale(1)'">
-                                    <h3 id="profileStatProjects" style="color: #667eea; margin: 0">
-                                        0
-                                    </h3>
-                                    <small style="color: #050c16">Projects</small>
-                                </div>
+                                onmouseover="this.style.transform='scale(1.05)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <h3 id="profileStatProjects" style="color: #667eea; margin: 0">
+                                    0
+                                </h3>
+                                <small style="color: #050c16">Projects</small>
                             </div>
-                            <div class="col-6 col-md-3 mb-3">
-                                <div style="
+                        </div>
+                        <div class="col-6 col-md-3 mb-3">
+                            <div style="
                                             background: #15771d;
                                             padding: 15px;
                                             border-radius: 10px;
@@ -2005,16 +2607,16 @@
                                             cursor: pointer;
                                             transition: all 0.3s ease;
                                         " onclick="showCompletedTasksDetails()"
-                                    onmouseover="this.style.transform='scale(1.05)'"
-                                    onmouseout="this.style.transform='scale(1)'">
-                                    <h3 id="profileStatCompleted" style="color: #28a745; margin: 0">
-                                        0
-                                    </h3>
-                                    <small style="color: #060e07">Completed</small>
-                                </div>
+                                onmouseover="this.style.transform='scale(1.05)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <h3 id="profileStatCompleted" style="color: #28a745; margin: 0">
+                                    0
+                                </h3>
+                                <small style="color: #060e07">Completed</small>
                             </div>
-                            <div class="col-6 col-md-3 mb-3">
-                                <div style="
+                        </div>
+                        <div class="col-6 col-md-3 mb-3">
+                            <div style="
                                             background: #e2df21;
                                             padding: 15px;
                                             border-radius: 10px;
@@ -2022,16 +2624,16 @@
                                             cursor: pointer;
                                             transition: all 0.3s ease;
                                         " onclick="showPendingTasksDetails()"
-                                    onmouseover="this.style.transform='scale(1.05)'"
-                                    onmouseout="this.style.transform='scale(1)'">
-                                    <h3 id="profileStatPending" style="color: #97b60c; margin: 0">
-                                        0
-                                    </h3>
-                                    <small style="color: #0a0a07">Pending</small>
-                                </div>
+                                onmouseover="this.style.transform='scale(1.05)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <h3 id="profileStatPending" style="color: #97b60c; margin: 0">
+                                    0
+                                </h3>
+                                <small style="color: #0a0a07">Pending</small>
                             </div>
-                            <div class="col-6 col-md-3 mb-3">
-                                <div style="
+                        </div>
+                        <div class="col-6 col-md-3 mb-3">
+                            <div style="
                                             background: #b14b6d;
                                             padding: 15px;
                                             border-radius: 10px;
@@ -2039,19 +2641,82 @@
                                             cursor: pointer;
                                             transition: all 0.3s ease;
                                         " onclick="showMilestonesDetails()"
-                                    onmouseover="this.style.transform='scale(1.05)'"
-                                    onmouseout="this.style.transform='scale(1)'">
-                                    <h3 id="profileStatMilestones" style="color: #661b34; margin: 0">
-                                        0
-                                    </h3>
-                                    <small style="color: #070507">Milestones</small>
-                                </div>
+                                onmouseover="this.style.transform='scale(1.05)'"
+                                onmouseout="this.style.transform='scale(1)'">
+                                <h3 id="profileStatMilestones" style="color: #661b34; margin: 0">
+                                    0
+                                </h3>
+                                <small style="color: #070507">Milestones</small>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
 
+    </div>
+    </div>
+
+    <!-- Create Daily Report Modal -->
+    <div id="createDailyReportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-invoice"></i> Submit Daily Report</h3>
+                <button class="modal-close" onclick="closeModal('createDailyReportModal')">&times;</button>
+            </div>
+            <form id="createDailyReportForm" onsubmit="submitDailyReport(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Project *</label>
+                        <select id="reportProjectId" required onchange="loadTasksForProject(this.value)">
+                            <option value="">Select Project</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Task *</label>
+                        <select id="reportTaskId" required>
+                            <option value="">Select Task</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Report Date *</label>
+                        <input type="date" id="reportDate" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Hours Spent *</label>
+                                <input type="number" id="reportHours" min="0" max="24" step="0.1" required
+                                    placeholder="e.g. 2.5">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Status *</label>
+                                <select id="reportStatus" required>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Blocked">Blocked</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Work Description *</label>
+                        <textarea id="reportDescription" required rows="4"
+                            placeholder="Describe what you worked on..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Blockers (Optional)</label>
+                        <textarea id="reportBlocker" rows="2" placeholder="Any issues blocking progress?"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('createDailyReportModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Report</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -2855,10 +3520,16 @@
 
                 if (statsRes.ok) {
                     const stats = await statsRes.json();
-                    document.getElementById("statProjects").textContent = stats.total_projects || 0;
-                    document.getElementById("statTasks").textContent = stats.total_tasks || 0;
-                    document.getElementById("statCompleted").textContent = stats.completed_tasks || 0;
-                    document.getElementById("statMilestones").textContent = stats.total_milestones || 0;
+                    const elStatProjects = document.getElementById("statProjects"); if (elStatProjects) elStatProjects.textContent = stats.total_projects || 0;
+                    const elStatTasks = document.getElementById("statTasks"); if (elStatTasks) elStatTasks.textContent = stats.total_tasks || 0;
+                    const elStatCompleted = document.getElementById("statCompleted"); if (elStatCompleted) elStatCompleted.textContent = stats.completed_tasks || 0;
+                    const elStatMilestones = document.getElementById("statMilestones"); if (elStatMilestones) elStatMilestones.textContent = stats.total_milestones || 0;
+                } else {
+                    console.warn("[v0] Stats API failed with status:", statsRes.status);
+                    const elStatProjects2 = document.getElementById("statProjects"); if (elStatProjects2) elStatProjects2.textContent = "0";
+                    const elStatTasks2 = document.getElementById("statTasks"); if (elStatTasks2) elStatTasks2.textContent = "0";
+                    const elStatCompleted2 = document.getElementById("statCompleted"); if (elStatCompleted2) elStatCompleted2.textContent = "0";
+                    const elStatMilestones2 = document.getElementById("statMilestones"); if (elStatMilestones2) elStatMilestones2.textContent = "0";
                 }
 
                 if (projectsRes.ok) {
@@ -2867,26 +3538,59 @@
                     renderRecentProjects(projects);
                     populateProjectDropdowns(projects);
                 } else {
+                    console.warn("[v0] Projects API failed with status:", projectsRes.status);
                     document.getElementById("noProjects").style.display = "block";
                 }
 
                 if (tasksRes.ok) {
                     tasks = await tasksRes.json();
                     renderTasks(tasks);
+                    // Update performance metrics if tasks loaded successfully
+                    if (typeof updatePerformanceMetrics === 'function') {
+                        updatePerformanceMetrics(tasks);
+                    }
+                } else {
+                    console.warn("[v0] Tasks API failed with status:", tasksRes.status);
+                    // Try to get error details
+                    try {
+                        const errorData = await tasksRes.json();
+                        console.error("Tasks API error details:", errorData);
+                    } catch (e) {
+                        // Ignore JSON parse errors
+                    }
+                    const container = document.getElementById("tasksList");
+                    if (container) container.innerHTML = '';
+                    const noTasks = document.getElementById("noTasks");
+                    if (noTasks) noTasks.style.display = "block";
+                    // Show a user-friendly message
+                    showAlert("Could not load tasks. Please refresh the page.", "error");
                 }
 
                 if (milestonesRes.ok) {
                     milestones = await milestonesRes.json();
                     renderMilestones(milestones);
+                } else {
+                    console.warn("[v0] Milestones API failed with status:", milestonesRes.status);
+                    const container = document.getElementById("milestonesList");
+                    if (container) container.innerHTML = '';
+                    const noMilestones = document.getElementById("noMilestones");
+                    if (noMilestones) noMilestones.style.display = "block";
                 }
 
                 if (docsRes.ok) {
                     documents = await docsRes.json();
                     renderDocuments(documents);
+                } else {
+                    console.warn("[v0] Documents API failed with status:", docsRes.status);
                 }
             } catch (error) {
                 console.error("[v0] Error loading dashboard data:", error);
-                showAlert("Error loading dashboard data", "error");
+                showAlert("Error loading dashboard data. Please refresh the page.", "error");
+                // Set default values to hide skeletons
+                const elStatProjects3 = document.getElementById("statProjects"); if (elStatProjects3) elStatProjects3.textContent = "0";
+                const elStatTasks3 = document.getElementById("statTasks"); if (elStatTasks3) elStatTasks3.textContent = "0";
+                const elStatCompleted3 = document.getElementById("statCompleted"); if (elStatCompleted3) elStatCompleted3.textContent = "0";
+                const elStatMilestones3 = document.getElementById("statMilestones"); if (elStatMilestones3) elStatMilestones3.textContent = "0";
             }
         }
 
@@ -3102,6 +3806,7 @@
                 document.getElementById("taskProject"),
                 document.getElementById("milestoneProject"),
                 document.getElementById("documentProject"),
+                document.getElementById("reportProjectId"),
             ];
             selects.forEach((select) => {
                 if (select) {
@@ -3120,11 +3825,18 @@
             const modal = document.getElementById(modalId);
             if (modal) {
                 modal.classList.remove("active");
+                // Also handle display style for backward compatibility
+                modal.style.display = "none";
             }
             if (modalId === "createProjectModal") {
                 newTeamMembers = [];
                 const display = document.getElementById("newTeamMembersDisplay");
                 if (display) display.style.display = "none";
+            }
+            if (modalId === "createDailyReportModal") {
+                // Reset form
+                const form = document.getElementById("createDailyReportForm");
+                if (form) form.reset();
             }
         }
 
@@ -3330,23 +4042,42 @@
 
         async function createTask(event) {
             event.preventDefault();
+
+            // Prevent double-submission
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            if (submitBtn.disabled) return;
+
             const title = document.getElementById("taskTitle").value.trim();
             const description = document.getElementById("taskDescription").value.trim();
             const projectId = document.getElementById("taskProject").value;
             const assigneeId = document.getElementById("taskAssignee").value;
             const priority = document.getElementById("taskPriority").value;
             const deadline = document.getElementById("taskDeadline").value;
-            if (!title || !projectId) {
-                showAlert("Task title and project are required", "error");
+
+            // Client-side validation
+            if (!title) {
+                showAlert("Task title is required", "error");
                 return;
             }
+            if (!projectId) {
+                showAlert("Project is required", "error");
+                return;
+            }
+
+            // Disable button and show loading state
+            submitBtn.disabled = true;
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = "Creating...";
+
             try {
+                const token = localStorage.getItem("employee_token");
+                const headers = { "Content-Type": "application/json" };
+                if (token) headers['Authorization'] = `Bearer ${token}`;
+
                 const response = await fetch(`${API_BASE}/employee/tasks`, {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        Authorization: `Bearer ${localStorage.getItem("employee_token")}`,
-                    },
+                    credentials: 'same-origin',
+                    headers,
                     body: JSON.stringify({
                         title,
                         description,
@@ -3356,16 +4087,31 @@
                         deadline: deadline || null,
                     }),
                 });
+
                 const data = await response.json();
+
                 if (!response.ok) {
-                    showAlert(data.error || "Failed to create task", "error");
+                    // Show detailed error message from server
+                    const errorMsg = data.error || data.message || data.details || "Failed to create task";
+                    console.error("Task creation error:", data);
+                    showAlert(errorMsg, "error");
                     return;
                 }
+
                 showAlert("Task created successfully!", "success");
                 closeModal("createTaskModal");
+                // Clear form
+                event.target.reset();
+                // Reload dashboard
                 loadDashboardData();
+
             } catch (error) {
-                showAlert("Error creating task", "error");
+                console.error("Task creation exception:", error);
+                showAlert("Error creating task: " + (error.message || "Network error"), "error");
+            } finally {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
             }
         }
 
@@ -4285,7 +5031,7 @@
                     <div class="item-content">
                         <h5><i class="fas fa-project-diagram"></i> ${project.title}</h5>
                         <p>${project.description || 'No description'}</p>
-                        
+
                         <div class="row" style="margin-top: 15px;">
                             <div class="col-md-4">
                                 <div class="real-time-stat">
@@ -4313,7 +5059,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!-- Overall Progress -->
                         <div style="margin-top: 15px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
@@ -4345,7 +5091,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="item-meta" style="margin-top: 12px;">
                             <span><i class="fas fa-user"></i> ${project.creator_name || 'Unknown'}</span>
                             <span><i class="fas fa-history"></i> Updated: ${formatTimeAgo(project.updated_at)}</span>
@@ -4759,6 +5505,687 @@
             const icon = document.querySelector('#themeToggle i');
             const isDark = document.body.classList.contains('dark-mode');
             icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        // ===== PRODUCTION UI ENHANCEMENTS =====
+
+        /**
+         * Update performance metrics from task data
+         */
+        function updatePerformanceMetrics(tasks) {
+            if (!tasks || tasks.length === 0) return;
+
+            const completed = tasks.filter(t => t.status === 'Completed').length;
+            const pending = tasks.filter(t => t.status === 'Pending').length;
+            const inProgress = tasks.filter(t => t.status === 'In Progress').length;
+            const total = tasks.length;
+            const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            // Update metric cards
+            const completedMetric = document.getElementById('completedTasksMetric');
+            const pendingMetric = document.getElementById('pendingTasksMetric');
+            const inProgressMetric = document.getElementById('inProgressTasksMetric');
+            const rateMetric = document.getElementById('completionRateMetric');
+
+            if (completedMetric) completedMetric.textContent = completed;
+            if (pendingMetric) pendingMetric.textContent = pending;
+            if (inProgressMetric) inProgressMetric.textContent = inProgress;
+            if (rateMetric) rateMetric.textContent = completionRate + '%';
+        }
+
+        /**
+         * Calculate profile completion percentage
+         */
+        function updateProfileCompletion() {
+            const userDetailsLS = localStorage.getItem('user_details');
+            if (!userDetailsLS) return;
+
+            const user = JSON.parse(userDetailsLS);
+            let completionScore = 0;
+            const maxScore = 6;
+
+            if (user.name && user.name.trim()) completionScore++;
+            if (user.email && user.email.trim()) completionScore++;
+            if (user.department && user.department.trim()) completionScore++;
+            if (user.designation && user.designation.trim()) completionScore++;
+            if (user.bio && user.bio.trim()) completionScore++;
+            if (user.profile_picture || document.querySelector('.user-avatar img')) completionScore++;
+
+            const percentage = Math.round((completionScore / maxScore) * 100);
+
+            const fillElem = document.getElementById('profileCompletionFill');
+            const textElem = document.getElementById('profileCompletionText');
+
+            if (fillElem) fillElem.style.width = percentage + '%';
+            if (textElem) textElem.textContent = percentage + '% Complete';
+        }
+
+        /**
+         * Create professional task card HTML with priority styling
+         */
+        function createTaskCard(task) {
+            const deadline = new Date(task.deadline);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            deadline.setHours(0, 0, 0, 0);
+            const daysLeft = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+
+            let deadlineClass = 'deadline-safe';
+            let deadlineText = `${daysLeft} days left`;
+
+            if (daysLeft < 0) {
+                deadlineClass = 'deadline-countdown';
+                deadlineText = `Overdue by ${Math.abs(daysLeft)} days`;
+            } else if (daysLeft === 0) {
+                deadlineClass = 'deadline-countdown';
+                deadlineText = 'Due Today';
+            } else if (daysLeft <= 3) {
+                deadlineClass = 'deadline-soon';
+                deadlineText = `${daysLeft} days left`;
+            }
+
+            const priorityClass = task.priority ? `priority-${task.priority.toLowerCase()}` : 'priority-medium';
+            const progress = task.progress || 0;
+
+            return `
+                <div class="task-card ${priorityClass}" data-priority="${task.priority?.toLowerCase() || 'medium'}">
+                    <div class="task-header">
+                        <h5 class="task-title">${task.title}</h5>
+                        <span class="task-deadline-badge ${deadlineClass}">${deadlineText}</span>
+                    </div>
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">${task.description || 'No description'}</p>
+                    <div class="task-meta">
+                        <span><i class="fas fa-folder"></i> ${task.project_name || 'No Project'}</span>
+                        <span><i class="fas fa-circle-user"></i> ${task.assigned_to_name || 'Unassigned'}</span>
+                        <span><i class="fas fa-flag"></i> ${task.priority || 'Medium'} Priority</span>
+                    </div>
+                    <div class="task-progress-wrapper">
+                        <div class="progress-text">
+                            <span style="color: var(--text-secondary);">Progress</span>
+                            <span style="font-weight: 600; color: var(--text);">${progress}%</span>
+                        </div>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Filter tasks by priority level
+         */
+        function filterTasksByPriority(priority, buttonElement) {
+            document.querySelectorAll('.task-priority-filter .priority-badge').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            buttonElement.classList.add('active');
+
+            const taskCards = document.querySelectorAll('.task-card');
+            taskCards.forEach(card => {
+                if (priority === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = card.dataset.priority === priority ? 'block' : 'none';
+                }
+            });
+        }
+
+        /**
+         * Show skeleton loaders for task cards
+         */
+        function showTaskSkeletons(count = 3) {
+            const tasksList = document.getElementById('tasksList');
+            if (!tasksList) return;
+
+            let skeletonHTML = '';
+            for (let i = 0; i < count; i++) {
+                skeletonHTML += `
+                    <div class="skeleton-card">
+                        <div class="skeleton skeleton-line full"></div>
+                        <div class="skeleton skeleton-line partial"></div>
+                        <div class="skeleton" style="height: 6px; margin-top: 12px;"></div>
+                        <div class="skeleton skeleton-line" style="width: 60%; margin-top: 8px;"></div>
+                    </div>
+                `;
+            }
+            tasksList.innerHTML = skeletonHTML;
+        }
+
+        /**
+         * Show empty state with better messaging
+         */
+        function showEmptyState(containerId, icon, title, description) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.innerHTML = `
+                <div class="empty-state-container">
+                    <div class="empty-state-icon"><i class="fas fa-${icon}"></i></div>
+                    <div class="empty-state-title">${title}</div>
+                    <div class="empty-state-description">${description}</div>
+                </div>
+            `;
+            container.style.display = 'block';
+        }
+
+        /**
+         * Calculate deadline status for display
+         */
+        function getDeadlineStatus(deadline) {
+            if (!deadline) return { text: 'No deadline', class: 'deadline-safe' };
+
+            const dueDate = new Date(deadline);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            dueDate.setHours(0, 0, 0, 0);
+            const daysLeft = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
+
+            if (daysLeft < 0) {
+                return { text: `Overdue by ${Math.abs(daysLeft)} day(s)`, class: 'deadline-countdown' };
+            } else if (daysLeft === 0) {
+                return { text: 'Due Today', class: 'deadline-countdown' };
+            } else if (daysLeft <= 3) {
+                return { text: `${daysLeft} day(s) left`, class: 'deadline-soon' };
+            }
+            return { text: `${daysLeft} day(s) left`, class: 'deadline-safe' };
+        }
+
+        // Initialize profile completion on dashboard load
+        document.addEventListener('DOMContentLoaded', function () {
+            updateProfileCompletion();
+        });
+    </script>
+    <!-- Daily Reporting Logic -->
+    <script>
+        // Global variable for tasks map
+        let tasksMap = {};
+
+        async function openCreateDailyReportModal() {
+            // Always open the modal first, then load data
+            const modal = document.getElementById("createDailyReportModal");
+            if (!modal) {
+                console.error("Daily Report modal not found in DOM");
+                showAlert("Daily Report feature is not available. Please contact support.", "error");
+                return;
+            }
+
+            modal.classList.add("active");
+
+            // Set Date to Today
+            const reportDateInput = document.getElementById("reportDate");
+            if (reportDateInput) {
+                reportDateInput.valueAsDate = new Date();
+            }
+
+            // Reset form
+            document.getElementById("createDailyReportForm").reset();
+
+            // Try to load projects and tasks
+            try {
+                const token = localStorage.getItem("employee_token");
+                if (!token) {
+                    showAlert("Please log in to continue", "error");
+                    return;
+                }
+
+                // First, load and populate projects
+                const projectSelect = document.getElementById("reportProjectId");
+                const taskSelect = document.getElementById("reportTaskId");
+
+                if (!projectSelect || !taskSelect) {
+                    console.error("Form elements not found");
+                    return;
+                }
+
+                // Load employee projects
+                const projectResponse = await fetch(`${API_BASE}/employee/projects`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (projectResponse.ok) {
+                    const projectsList = await projectResponse.json();
+                    projectSelect.innerHTML = '<option value="">Select Project</option>';
+
+                    if (projectsList && projectsList.length > 0) {
+                        projectsList.forEach(project => {
+                            projectSelect.innerHTML += `<option value="${project.id}">${project.title}</option>`;
+                        });
+
+                        // Auto-select first project and load its tasks
+                        projectSelect.value = projectsList[0].id;
+                        await loadTasksForProject(projectsList[0].id);
+                    } else {
+                        projectSelect.innerHTML = '<option value="">No projects available</option>';
+                        taskSelect.innerHTML = '<option value="">No projects to select</option>';
+                        showAlert("You don't have any projects yet. Please create or join a project first.", "info");
+                    }
+                } else {
+                    console.error("Failed to load projects:", projectResponse.status);
+                    projectSelect.innerHTML = '<option value="">Error loading projects</option>';
+                    taskSelect.innerHTML = '<option value="">Please refresh and try again</option>';
+                }
+
+            } catch (error) {
+                console.error("Error in openCreateDailyReportModal:", error);
+                const taskSelect = document.getElementById("reportTaskId");
+                if (taskSelect) {
+                    taskSelect.innerHTML = '<option value="">Error loading tasks</option>';
+                }
+                showAlert("An error occurred. Please close this modal and try again.", "error");
+            }
+        }
+
+        async function loadTasksForProject(projectId) {
+            const taskSelect = document.getElementById("reportTaskId");
+            if (!taskSelect) return;
+
+            if (!projectId) {
+                taskSelect.innerHTML = '<option value="">Select Task</option>';
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem("employee_token");
+                const response = await fetch(`${API_BASE}/employee/tasks?project_id=${projectId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    const tasks = await response.json();
+                    taskSelect.innerHTML = '<option value="">Select Task</option>';
+                    tasksMap = {}; // Reset map
+                    tasks.forEach(task => {
+                        tasksMap[task.id] = task;
+                        taskSelect.innerHTML += `<option value="${task.id}">${task.title}</option>`;
+                    });
+                } else {
+                    showAlert("Failed to load tasks for this project.", "error");
+                }
+            } catch (error) {
+                console.error("Error loading tasks:", error);
+                showAlert("Error loading tasks.", "error");
+            }
+        }
+
+        function autoFillProjectFromTask() {
+            const taskId = document.getElementById("reportTaskId").value;
+            const projectSelect = document.getElementById("reportProjectId");
+
+            if (taskId && tasksMap[taskId]) {
+                const task = tasksMap[taskId];
+                if (projectSelect && !projectSelect.value) {
+                    projectSelect.value = task.project_id;
+                }
+            }
+        }
+
+        async function submitDailyReport(event) {
+            event.preventDefault();
+            const token = localStorage.getItem("employee_token");
+
+            const taskId = document.getElementById("reportTaskId").value;
+            const projectId = document.getElementById("reportProjectId").value;
+            const reportDate = document.getElementById("reportDate").value;
+            const hours = document.getElementById("reportHours").value;
+            const status = document.getElementById("reportStatus").value;
+            const description = document.getElementById("reportDescription").value;
+            const blocker = document.getElementById("reportBlocker").value;
+
+            // Validate required fields
+            if (!taskId || !projectId || !reportDate || !hours || !description) {
+                showAlert("Please fill in all required fields.", "error");
+                return;
+            }
+
+            const data = {
+                task_id: taskId,
+                project_id: projectId,
+                report_date: reportDate,
+                time_spent: hours,
+                status: status,
+                work_description: description,
+                blocker: blocker
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/daily-report`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    showAlert("Daily report submitted successfully!", "success");
+                    closeModal("createDailyReportModal");
+                    await loadDailyReports(); // Refresh list
+                    document.getElementById("createDailyReportForm").reset();
+                } else {
+                    const err = await response.json();
+                    let errorMsg = err.error || "Failed to submit report.";
+                    if (response.status === 403) {
+                        errorMsg = "You can only report on tasks assigned to you. Please select a task assigned to you.";
+                    } else if (response.status === 404) {
+                        errorMsg = "Task or project not found. Please refresh and try again.";
+                    }
+                    showAlert(errorMsg, "error");
+                    console.error("Report submission error:", err);
+                }
+            } catch (error) {
+                console.error("Error submitting report:", error);
+                showAlert("An error occurred while submitting the report.", "error");
+            }
+        }
+
+        async function loadDailyReports(event) {
+            if (event) event.preventDefault();
+
+            const token = localStorage.getItem("employee_token");
+            const container = document.getElementById("dailyReportsList");
+            const noData = document.getElementById("noDailyReports");
+
+            // Get Filters
+            const dateFrom = document.getElementById("reportFilterDateFrom").value;
+            const dateTo = document.getElementById("reportFilterDateTo").value;
+            const status = document.getElementById("reportFilterStatus").value;
+
+            let query = "?";
+            if (dateFrom) query += `date_from=${dateFrom}&`;
+            if (dateTo) query += `date_to=${dateTo}&`;
+            if (status) query += `status=${status}&`;
+
+            try {
+                const response = await fetch(`${API_BASE}/daily-reports${query}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    const reports = await response.json();
+                    container.innerHTML = "";
+
+                    if (reports.length === 0) {
+                        noData.style.display = "block";
+                        return;
+                    }
+                    noData.style.display = "none";
+
+                    reports.forEach(report => {
+                        const statusBadge = report.approval_status === 'approved' ? 'badge-success' :
+                            (report.approval_status === 'rejected' ? 'badge-danger' : 'badge-warning');
+
+                        const item = document.createElement("div");
+                        item.className = "item-card";
+                        item.innerHTML = `
+                            <div class="item-content" style="width: 100%;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px;">
+                                    <h5 style="margin: 0;">${report.task_title || 'Unknown Task'}</h5>
+                                    <span class="badge ${statusBadge}">${report.approval_status.toUpperCase()}</span>
+                                </div>
+                                <p style="font-size: 0.9rem; color: var(--text); margin-bottom: 8px;">
+                                    ${report.work_description}
+                                </p>
+                                <div class="item-meta" style="flex-wrap: wrap; gap: 15px;">
+                                    <span><i class="fas fa-calendar"></i> ${report.report_date}</span>
+                                    <span><i class="fas fa-clock"></i> ${report.time_spent} hrs</span>
+                                    <span><i class="fas fa-tasks"></i> ${report.status}</span>
+                                    ${report.blocker ? `<span style="color: #e53e3e;"><i class="fas fa-exclamation-triangle"></i> Blocker</span>` : ''}
+                                </div>
+                                ${report.review_comment ? `
+                                    <div style="margin-top: 10px; padding: 10px; background: rgba(237, 137, 54, 0.1); border-radius: 6px; font-size: 0.85rem;">
+                                        <strong><i class="fas fa-comment"></i> Feedback:</strong> ${report.review_comment}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                        container.appendChild(item);
+                    });
+                } else {
+                    console.error("Failed to load reports");
+                }
+            } catch (error) {
+                console.error("Error loading reports:", error);
+            }
+        }
+
+        // Initial load when tab is clicked? Or just call it if tab is active
+        // Better: Hook into selectTab or just call it immediately.
+        // I'll call it in DOMContentLoaded or expose it.
+
+        // ============================================================================
+        // HIERARCHY VIEW FUNCTIONS - Project -> Milestone -> Task
+        // ============================================================================
+        let hierarchyViewActive = false;
+
+        function toggleHierarchyView() {
+            hierarchyViewActive = !hierarchyViewActive;
+            const listView = document.getElementById('projectsListView');
+            const hierarchyView = document.getElementById('projectsHierarchyView');
+            const toggleBtn = document.getElementById('toggleHierarchyViewBtn');
+
+            if (hierarchyViewActive) {
+                listView.style.display = 'none';
+                hierarchyView.style.display = 'block';
+                toggleBtn.innerHTML = '<i class="fas fa-list"></i> List View';
+                toggleBtn.classList.remove('btn-secondary');
+                toggleBtn.classList.add('btn-primary');
+                loadProjectHierarchy();
+            } else {
+                listView.style.display = 'block';
+                hierarchyView.style.display = 'none';
+                toggleBtn.innerHTML = '<i class="fas fa-sitemap"></i> Hierarchy View';
+                toggleBtn.classList.remove('btn-primary');
+                toggleBtn.classList.add('btn-secondary');
+            }
+        }
+
+        async function loadProjectHierarchy() {
+            const token = localStorage.getItem('employee_token');
+            const container = document.getElementById('projectsHierarchyContent');
+            const noData = document.getElementById('noProjectsHierarchy');
+
+            container.innerHTML = `
+                <div class="activity-loading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading your project hierarchy...</p>
+                </div>
+            `;
+
+            try {
+                const res = await fetch(`${API_BASE}/employee/my-hierarchy`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!res.ok) {
+                    throw new Error('Failed to load hierarchy');
+                }
+
+                const projects = await res.json();
+
+                if (!projects || projects.length === 0) {
+                    container.innerHTML = '';
+                    noData.style.display = 'block';
+                    return;
+                }
+
+                noData.style.display = 'none';
+                renderEmployeeHierarchy(projects);
+
+            } catch (err) {
+                console.error('Error loading hierarchy:', err);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h4>Error loading hierarchy</h4>
+                        <p>Please try again later.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderEmployeeHierarchy(projects) {
+            const container = document.getElementById('projectsHierarchyContent');
+            
+            let html = '';
+            
+            projects.forEach((project, projectIdx) => {
+                const milestones = project.milestones || [];
+                const totalTasks = milestones.reduce((sum, ms) => sum + (ms.tasks ? ms.tasks.length : 0), 0);
+                const completedTasks = milestones.reduce((sum, ms) => 
+                    sum + (ms.tasks ? ms.tasks.filter(t => t.status === 'Completed').length : 0), 0);
+                const progressPercent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+                html += `
+                    <div class="employee-hierarchy-project" onclick="toggleProjectMilestones(${projectIdx})">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <h4><i class="fas fa-folder-open"></i> ${escapeHtml(project.title)}</h4>
+                                <p style="margin: 5px 0 0; opacity: 0.9; font-size: 0.9rem;">${escapeHtml(project.description || 'No description')}</p>
+                            </div>
+                            <span class="expand-indicator" id="projectExpand${projectIdx}"><i class="fas fa-chevron-right"></i></span>
+                        </div>
+                        <div class="project-meta">
+                            <span><i class="fas fa-flag"></i> ${milestones.length} Milestones</span>
+                            <span><i class="fas fa-tasks"></i> ${completedTasks}/${totalTasks} Tasks</span>
+                            <span><i class="fas fa-chart-line"></i> ${progressPercent}% Complete</span>
+                            ${project.deadline ? `<span><i class="fas fa-calendar"></i> Due: ${project.deadline.split('T')[0]}</span>` : ''}
+                        </div>
+                    </div>
+                    
+                    <div id="projectMilestones${projectIdx}" class="milestone-tasks-container">
+                `;
+
+                if (milestones.length === 0) {
+                    html += `<p style="margin-left: 20px; color: var(--text-secondary); padding: 15px;">No milestones with assigned tasks in this project.</p>`;
+                } else {
+                    milestones.forEach((milestone, msIdx) => {
+                        const msTasks = milestone.tasks || [];
+                        const msCompleted = msTasks.filter(t => t.status === 'Completed').length;
+                        
+                        html += `
+                            <div class="employee-hierarchy-milestone" onclick="event.stopPropagation(); toggleMilestoneTasks(${projectIdx}, ${msIdx})">
+                                <h5>
+                                    <span><i class="fas fa-flag"></i> ${escapeHtml(milestone.title)}</span>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span class="badge ${milestone.status === 'Completed' ? 'badge-success' : 'badge-warning'}" style="font-size: 0.7rem;">${milestone.status}</span>
+                                        <span class="expand-indicator" id="milestoneExpand${projectIdx}_${msIdx}"><i class="fas fa-chevron-right"></i></span>
+                                    </div>
+                                </h5>
+                                <div class="milestone-info">
+                                    ${milestone.due_date ? `<span><i class="fas fa-calendar"></i> Due: ${milestone.due_date}</span> | ` : ''}
+                                    <span><i class="fas fa-check-circle"></i> ${msCompleted}/${msTasks.length} tasks completed</span>
+                                </div>
+                                
+                                <div id="milestoneTasks${projectIdx}_${msIdx}" class="milestone-tasks-container">
+                        `;
+                        
+                        if (msTasks.length === 0) {
+                            html += `<p style="padding: 10px; color: var(--text-secondary);">No tasks assigned to you in this milestone.</p>`;
+                        } else {
+                            msTasks.forEach(task => {
+                                const priorityClass = task.priority ? task.priority.toLowerCase() : 'medium';
+                                const isOverdue = task.deadline && new Date(task.deadline) < new Date() && task.status !== 'Completed';
+                                
+                                html += `
+                                    <div class="employee-hierarchy-task" onclick="event.stopPropagation();">
+                                        <div class="task-header">
+                                            <h6>
+                                                <i class="fas fa-${task.status === 'Completed' ? 'check-circle' : 'circle'}" 
+                                                   style="color: ${task.status === 'Completed' ? 'var(--success)' : 'var(--info)'};"></i>
+                                                ${escapeHtml(task.title)}
+                                            </h6>
+                                            <div class="task-actions">
+                                                <span class="badge priority-badge ${priorityClass}">${task.priority || 'Medium'}</span>
+                                                <span class="badge ${task.status === 'Completed' ? 'badge-success' : isOverdue ? 'badge-danger' : 'badge-info'}">${task.status}</span>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                                            <div style="font-size: 0.8rem; color: var(--text-secondary);">
+                                                ${task.deadline ? `<span><i class="fas fa-clock"></i> Due: ${task.deadline.split('T')[0]}</span>` : ''}
+                                                ${task.reports_count > 0 ? ` | <span><i class="fas fa-file-alt"></i> ${task.reports_count} reports</span>` : ''}
+                                            </div>
+                                            <button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); openDailyReportForTask(${task.id}, '${escapeHtml(task.title)}')">
+                                                <i class="fas fa-file-invoice"></i> Submit Report
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                        }
+                        
+                        html += `
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                
+                html += `</div>`;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function toggleProjectMilestones(projectIdx) {
+            const container = document.getElementById(`projectMilestones${projectIdx}`);
+            const indicator = document.getElementById(`projectExpand${projectIdx}`);
+            
+            if (container.classList.contains('expanded')) {
+                container.classList.remove('expanded');
+                indicator.classList.remove('expanded');
+            } else {
+                container.classList.add('expanded');
+                indicator.classList.add('expanded');
+            }
+        }
+
+        function toggleMilestoneTasks(projectIdx, msIdx) {
+            const container = document.getElementById(`milestoneTasks${projectIdx}_${msIdx}`);
+            const indicator = document.getElementById(`milestoneExpand${projectIdx}_${msIdx}`);
+            const milestone = container.closest('.employee-hierarchy-milestone');
+            
+            if (container.classList.contains('expanded')) {
+                container.classList.remove('expanded');
+                indicator.classList.remove('expanded');
+                milestone.classList.remove('expanded');
+            } else {
+                container.classList.add('expanded');
+                indicator.classList.add('expanded');
+                milestone.classList.add('expanded');
+            }
+        }
+
+        function openDailyReportForTask(taskId, taskTitle) {
+            // Pre-select the task in the daily report modal
+            const taskSelect = document.getElementById('reportTaskId');
+            if (taskSelect) {
+                // Load tasks first if needed, then select
+                loadTasksForReportModal().then(() => {
+                    taskSelect.value = taskId;
+                });
+            }
+            openCreateDailyReportModal();
+        }
+
+        async function loadTasksForReportModal() {
+            const token = localStorage.getItem('employee_token');
+            try {
+                const res = await fetch(`${API_BASE}/employee/tasks`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) {
+                    const tasks = await res.json();
+                    const taskSelect = document.getElementById('reportTaskId');
+                    if (taskSelect) {
+                        taskSelect.innerHTML = '<option value="">Select Task</option>' +
+                            tasks.map(t => `<option value="${t.id}">${escapeHtml(t.title)}</option>`).join('');
+                    }
+                }
+            } catch (e) {
+                console.error('Error loading tasks for modal:', e);
+            }
         }
     </script>
 </body>
